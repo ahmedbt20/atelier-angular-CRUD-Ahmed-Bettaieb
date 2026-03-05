@@ -1,0 +1,33 @@
+<h2>Gestion des Ateliers - Ahmed Bettaieb</h2>
+
+<ul>
+  <li *ngFor="let a of ateliers">
+    {{a.nom}} | {{a.formateur}} | {{a.nbParticipant}} participants | {{a.statut}}
+    <button (click)="editAtelier(a)">Edit</button>
+    <button (click)="deleteAtelier(a.id!)">Delete</button>
+  </li>
+</ul>
+
+<hr>
+
+<h3>Ajouter Atelier</h3>
+<input type="text" [(ngModel)]="newAtelier.nom" placeholder="Nom (min 5)" minlength="5" required>
+<input type="email" [(ngModel)]="newAtelier.formateur" placeholder="Formateur Gmail" required>
+<input type="number" [(ngModel)]="newAtelier.nbParticipant" placeholder=">15" min="16">
+<label>
+Statut <input type="checkbox" [(ngModel)]="newAtelier.statut">
+</label>
+<button (click)="addAtelier()">Ajouter</button>
+
+<hr>
+
+<div *ngIf="selectedAtelier">
+  <h3>Modifier Atelier</h3>
+  <input type="text" [(ngModel)]="selectedAtelier.nom" placeholder="Nom">
+  <input type="email" [(ngModel)]="selectedAtelier.formateur" placeholder="Formateur">
+  <input type="number" [(ngModel)]="selectedAtelier.nbParticipant" placeholder=">15">
+  <label>
+    Statut <input type="checkbox" [(ngModel)]="selectedAtelier.statut">
+  </label>
+  <button (click)="updateAtelier()">Update</button>
+</div>
